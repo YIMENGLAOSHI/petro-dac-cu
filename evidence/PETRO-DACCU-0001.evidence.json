@@ -1,0 +1,129 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-DACCU-0001",
+  "title": "DAC→燃料 可复算脚手架 + 独立复算",
+  "subject": "固定种子+文献参数下模型运行并经 Halton 独立复算是否容差内一致",
+  "level": "numerically_reproduced",
+  "levelClaim": {
+    "permits": [
+      "该脚手架真实运行且独立数值法在容差内复现 p50"
+    ],
+    "forbids": [
+      "数值为真实产业值",
+      "参数一手装置",
+      "可推广规模",
+      "外部方已验证"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 真实执行 tools/daccu_cost.py 与 tools/repro_independent.py;源码/输出哈希登记;参数取文献区间。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型运行并产出分布",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 独立复算与原 MC p50 一致",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "该值代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "DAC→燃料",
+    "validWithin": "文献参数+固定种子;简化单段模型",
+    "excluded": [
+      "一手装置数据",
+      "工业规模",
+      "全流程",
+      "外部验证"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T19:02:14Z",
+    "note": "本地真实执行;同作者第二实现,非外部方"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/daccu_cost.py",
+    "workingDirectory": "petro-dac-cu",
+    "sourceSha256": "28aa16f132bb82db25b01dd2fdc01911e6e94ca7b04dc8ce7e8823c2f43efeb4",
+    "receiptSha256": "763f26f45a3cec622e1809afff9f9d415cf25154a16a05b23f4a5fee6b25a106",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 1.003,
+        "p50": 1.358,
+        "p90": 1.722,
+        "mean": 1.359,
+        "unit": "EUR/kg 甲醇",
+        "benchmark": "DAC $500–1000/t；DACCU 燃料几乎无产业(Joule 2024)"
+      }
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "cf3c9a9eccda02aa5ad04a4f5ee69627cd45f5d947a2382a59c16024d1555ec7",
+    "outputSha256": "352d201cd7c0b2b32eda1525cb648c40e66ff85d3631168c6023c3b740ebbd70",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%%",
+    "original_p50": 1.358,
+    "independent_p50": 1.366,
+    "rel_dev": 0.0059,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "sources": [
+    {
+      "label": "DAC 成本",
+      "locator": "https://www.cell.com/joule/fulltext/S2542-4351(24)00060-6",
+      "tier": "peer_reviewed"
+    }
+  ],
+  "limitations": [
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置",
+    "独立复算为同作者第二实现(Halton),非外部方",
+    "未迁移 BioSTEAM/PyPSA/Cantera(PyPI 不可达)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实产业值即为越界(SID-F8)"
+  ],
+  "nextAction": "外部独立方(异作者/异环境)复现 → 升 externally_validated",
+  "history": [
+    {
+      "at": "2026-12-14T19:02:14Z",
+      "action": "create",
+      "detail": "模型+独立复算,level=numerically_reproduced"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "numerically_reproduced",
+    "petro-dac-cu"
+  ]
+}

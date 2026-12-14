@@ -16,3 +16,8 @@ DAC→燃料/化学品(DACCU)真实产业链+成本模型
 
 ## 红线
 未执行不得标 executed+；建仓/合并/发布需逐字授权。
+
+
+## 可复算件
+- tools/daccu_cost.py(MC) + tools/repro_independent.py(Halton 独立复算)
+- evidence/PETRO-DACCU-0001.evidence.json → numerically_reproduced

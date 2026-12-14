@@ -1,0 +1,20 @@
+{
+  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
+  "_benchmark": "DAC $500–1000/t；DACCU 燃料几乎无产业(Joule 2024)",
+  "_ranges": [
+    "dac_cost",
+    "meoh_extra"
+  ],
+  "unit": "EUR/kg 甲醇",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "dac_cost": {
+    "min": 400,
+    "max": 1000
+  },
+  "meoh_extra": {
+    "min": 0.2,
+    "max": 0.6
+  },
+  "co2_per_kg": 1.38
+}
